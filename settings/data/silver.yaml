@@ -3,3 +3,4 @@ source:
 
 output:
   path: data/silver/airline_reviews.parquet
+  compression: snappy

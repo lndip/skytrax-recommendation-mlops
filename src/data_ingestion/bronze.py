@@ -27,35 +27,39 @@ def extract_bronze(cfg: DictConfig) -> None:
 
     logger.info("Starting Bronze data extraction")
 
-    # Connect to DuckDB in read-only mode
-    con = duckdb.connect(
-        str(source_path),
-        read_only=True
-    )
+    # Connect to source DuckDB in read-only mode
+    con = duckdb.connect(str(source_path), read_only=True)
 
     try:
         # Read source data
         query = f'SELECT * FROM "{schema}"."{table}"'
 
-        df = con.execute(query).fetchdf()
-
         # Validate source columns
+        columns = [
+            row[0] for row in con.execute(f"DESCRIBE {query}").fetchall()
+        ]
+
         expected_columns = list(cfg.validation.expected_columns)
 
-        if list(df.columns) != expected_columns:
-            raise ValueError(
-                "Source schema does not match expected columns"
-            )
+        if columns != expected_columns:
+            raise ValueError("Source schema does not match expected columns")
+
+        # Count records
+        record_count = con.execute(
+            f"SELECT COUNT(*) FROM ({query})"
+        ).fetchone()[0]
 
         # Save as Parquet
-        df.to_parquet(
-            output_path,
-            index=False,
-        )
+        compression = str(cfg.output.compression).upper()
+        con.execute(f"""
+            COPY ({query})
+            TO '{output_path.as_posix()}'
+            (FORMAT PARQUET, COMPRESSION {compression})
+        """)
 
         logger.info(
             "Bronze extraction completed: %s records",
-            len(df)
+            record_count
         )
 
         logger.info("Output saved to %s", output_path)

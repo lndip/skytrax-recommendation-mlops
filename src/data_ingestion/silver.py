@@ -46,17 +46,23 @@ def process_silver(cfg: DictConfig) -> None:
               AND recommended IS NOT NULL
         """
 
-        df = con.execute(query).fetchdf()
+        # Count records after cleaning
+        record_count = con.execute(
+            f"SELECT COUNT(*) FROM ({query})"
+        ).fetchone()[0]
 
         # Save as Parquet
-        df.to_parquet(
-            output_path,
-            index=False
-        )
+        compression = str(cfg.output.compression).upper()
+
+        con.execute(f"""
+            COPY ({query})
+            TO '{output_path.as_posix()}'
+            (FORMAT PARQUET, COMPRESSION {compression})
+        """)
 
         logger.info(
             "Silver processing completed: %s records",
-            len(df)
+            record_count
         )
 
         logger.info("Output saved to %s", output_path)

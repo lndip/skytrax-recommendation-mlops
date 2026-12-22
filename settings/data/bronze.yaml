@@ -8,6 +8,7 @@ source:
 # Output configuration
 output:
   path: data/bronze/airline_reviews.parquet
+  compression: snappy
 
 # Expected source schema
 validation:

@@ -9,34 +9,34 @@ stages:
       size: 194785280
     - path: settings/data/bronze.yaml
       hash: md5
-      md5: 716e61c531a79a666d25ac6216b3b6fd
-      size: 820
+      md5: ad67e8478f52c41cfb2e03079a5a5da8
+      size: 842
     - path: src/data_ingestion/bronze.py
       hash: md5
-      md5: 1255140ef4c3b783ac609397aa6eca76
-      size: 1795
+      md5: dfa17abf619c70c19b02f35a1a702cdc
+      size: 2077
     outs:
     - path: data/bronze/airline_reviews.parquet
       hash: md5
-      md5: 61d56e8a0f25e3da7498c3d66f53aa2d
-      size: 78258177
+      md5: 986b102fbe3a4355a6dd010c80324d72
+      size: 78040308
   silver:
     cmd: .venv/bin/python -m src.data_ingestion.silver
     deps:
     - path: data/bronze/airline_reviews.parquet
       hash: md5
-      md5: 61d56e8a0f25e3da7498c3d66f53aa2d
-      size: 78258177
+      md5: 986b102fbe3a4355a6dd010c80324d72
+      size: 78040308
     - path: settings/data/silver.yaml
       hash: md5
-      md5: 55bcfe50e777701edf0302a4f2045d53
-      size: 104
+      md5: d3281752a63cc0f861de4d9ccf6b7551
+      size: 126
     - path: src/data_ingestion/silver.py
       hash: md5
-      md5: 1be2d818a7c454cee2bfb7175c64a3e6
-      size: 1942
+      md5: c4c03fb3a434a8fc86bc8a60e011e0c8
+      size: 2190
     outs:
     - path: data/silver/airline_reviews.parquet
       hash: md5
-      md5: 51984a14e83c18ecb1c88d74d4247019
-      size: 77973085
+      md5: 6f3e757096b955a8db78426d0de70113
+      size: 77734976
