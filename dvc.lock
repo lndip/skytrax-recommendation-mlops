@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  bronze:
+    cmd: .venv/bin/python -m src.data_ingestion.bronze
+    deps:
+    - path: data/raw/skytrax_reviews.duckdb
+      hash: md5
+      md5: 72f74e801b176f263f48b6cf514763c9
+      size: 194785280
+    - path: settings/data/bronze.yaml
+      hash: md5
+      md5: 716e61c531a79a666d25ac6216b3b6fd
+      size: 820
+    - path: src/data_ingestion/bronze.py
+      hash: md5
+      md5: 1255140ef4c3b783ac609397aa6eca76
+      size: 1795
+    outs:
+    - path: data/bronze/airline_reviews.parquet
+      hash: md5
+      md5: 61d56e8a0f25e3da7498c3d66f53aa2d
+      size: 78258177

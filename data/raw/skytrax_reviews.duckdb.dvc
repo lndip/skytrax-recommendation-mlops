@@ -1,0 +1,5 @@
+outs:
+- md5: 72f74e801b176f263f48b6cf514763c9
+  size: 194785280
+  hash: md5
+  path: skytrax_reviews.duckdb

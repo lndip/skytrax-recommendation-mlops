@@ -1,0 +1,40 @@
+
+# Source configuration
+source:
+  path: data/raw/skytrax_reviews.duckdb
+  schema: airlines_reviews
+  table: fct_airline_review
+
+# Output configuration
+output:
+  path: data/bronze/airline_reviews.parquet
+
+# Expected source schema
+validation:
+  expected_columns:
+    - review_id
+    - airline_id
+    - customer_id
+    - date_submitted_id
+    - date_flown_id
+    - origin_location_id
+    - destination_location_id
+    - transit_location_id
+    - aircraft_id
+    - is_verified
+    - seat_type
+    - type_of_traveller
+    - has_layover
+    - seat_comfort
+    - cabin_staff_service
+    - food_and_beverages
+    - inflight_entertainment
+    - ground_service
+    - wifi_and_connectivity
+    - value_for_money
+    - recommended
+    - average_rating
+    - rating_band
+    - review_text
+    - source_updated_at
+    - dbt_loaded_at

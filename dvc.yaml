@@ -1,0 +1,10 @@
+
+stages:
+  bronze:
+    cmd: .venv/bin/python -m src.data_ingestion.bronze
+    deps:
+      - src/data_ingestion/bronze.py
+      - settings/data/bronze.yaml
+      - data/raw/skytrax_reviews.duckdb
+    outs:
+      - data/bronze/airline_reviews.parquet

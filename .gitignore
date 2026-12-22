@@ -7,7 +7,23 @@
 .venv/
 
 # Project specific files
-data/
+outputs/
+
+# DVC local cache
+.dvc/cache/
+
+# DVC temporary files
+.dvc/tmp/
+
+# Large data files
+data/**/*.csv
+data/**/*.parquet
+data/**/*.duckdb
+data/**/*.db
+data/**/*.zip
+
+# Keep DVC metadata
+!data/**/*.dvc
 
 # User-specific files
 *.rsuser
