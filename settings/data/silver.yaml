@@ -1,0 +1,5 @@
+source:
+  path: data/bronze/airline_reviews.parquet
+
+output:
+  path: data/silver/airline_reviews.parquet

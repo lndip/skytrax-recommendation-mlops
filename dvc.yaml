@@ -8,3 +8,11 @@ stages:
       - data/raw/skytrax_reviews.duckdb
     outs:
       - data/bronze/airline_reviews.parquet
+  silver:
+    cmd: .venv/bin/python -m src.data_ingestion.silver
+    deps:
+      - src/data_ingestion/silver.py
+      - settings/data/silver.yaml
+      - data/bronze/airline_reviews.parquet
+    outs:
+      - data/silver/airline_reviews.parquet

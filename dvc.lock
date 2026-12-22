@@ -20,3 +20,23 @@ stages:
       hash: md5
       md5: 61d56e8a0f25e3da7498c3d66f53aa2d
       size: 78258177
+  silver:
+    cmd: .venv/bin/python -m src.data_ingestion.silver
+    deps:
+    - path: data/bronze/airline_reviews.parquet
+      hash: md5
+      md5: 61d56e8a0f25e3da7498c3d66f53aa2d
+      size: 78258177
+    - path: settings/data/silver.yaml
+      hash: md5
+      md5: 55bcfe50e777701edf0302a4f2045d53
+      size: 104
+    - path: src/data_ingestion/silver.py
+      hash: md5
+      md5: 1be2d818a7c454cee2bfb7175c64a3e6
+      size: 1942
+    outs:
+    - path: data/silver/airline_reviews.parquet
+      hash: md5
+      md5: 51984a14e83c18ecb1c88d74d4247019
+      size: 77973085
