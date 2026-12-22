@@ -16,3 +16,13 @@ stages:
       - data/bronze/airline_reviews.parquet
     outs:
       - data/silver/airline_reviews.parquet
+  gold:
+    cmd: .venv/bin/python -m src.data_ingestion.gold
+    deps:
+      - src/data_ingestion/gold.py
+      - settings/data/gold.yaml
+      - data/silver/airline_reviews.parquet
+    outs:
+      - data/gold/train.parquet
+      - data/gold/validation.parquet
+      - data/gold/test.parquet

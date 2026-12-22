@@ -40,3 +40,31 @@ stages:
       hash: md5
       md5: 6f3e757096b955a8db78426d0de70113
       size: 77734976
+  gold:
+    cmd: .venv/bin/python -m src.data_ingestion.gold
+    deps:
+    - path: data/silver/airline_reviews.parquet
+      hash: md5
+      md5: 6f3e757096b955a8db78426d0de70113
+      size: 77734976
+    - path: settings/data/gold.yaml
+      hash: md5
+      md5: 220d69ee0e819730c9326e67f97935b0
+      size: 154
+    - path: src/data_ingestion/gold.py
+      hash: md5
+      md5: e57e3d036a02264221d127d1d8bbb408
+      size: 4688
+    outs:
+    - path: data/gold/test.parquet
+      hash: md5
+      md5: 586896ff9333b205188e9dd14b6dd5a3
+      size: 10953651
+    - path: data/gold/train.parquet
+      hash: md5
+      md5: 7d847e1a24535735b585c4221e633ce9
+      size: 49028011
+    - path: data/gold/validation.parquet
+      hash: md5
+      md5: c04f981ffd38ea96bf37dcf5b7e4ed98
+      size: 10901022
