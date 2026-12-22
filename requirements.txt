@@ -1,0 +1,30 @@
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch
+rich
+numpy
+scikit-learn
+scikit-multilearn
+scipy
+pandas
+duckdb
+lightning
+seaborn
+xgboost
+hyperopt
+prefect
+hydra-core
+mlflow
+gunicorn
+prometheus-client
+dvc
+
+# Development dependencies
+black
+pytest
+
+# Jupyter / Notebook dependencies
+ipykernel
+jupyter
+ipython
